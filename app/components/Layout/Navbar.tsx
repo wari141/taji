@@ -25,6 +25,7 @@ type NavbarProps = {
         image?: string | null;
         email?: string | null;
     };
+    unreadCount?: number;
 };
 
 const navLinks = [
@@ -98,18 +99,14 @@ export default function Navbar({ user }: NavbarProps) {
                         />
                     </div>
 
-                    <button
-                        type="button"
-                        aria-label="Notifications"
-                        className="relative text-[#FDF9FF]"
-                    >
-                        <Bell className="h-6 w-6" />
-                        {unreadCount > 0 && (
-                            <span className="absolute -right-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand text-[10px] font-semibold text-white">
-                                {unreadCount}
-                            </span>
-                        )}
-                    </button>
+                   <Link
+                       href="/notifications"
+                       aria-label={
+                           unreadCount > 0
+                           ? `Notifications for ${unreadCount} unread`
+                               :  "Notifications"
+                       }
+                       className="relative text-[#f5f7f5]"></Link>
 
                     <div className="relative">
                         <button

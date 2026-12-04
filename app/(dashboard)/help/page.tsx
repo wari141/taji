@@ -1,7 +1,12 @@
 import Image from "next/image";
 import HelpCenter from "@/app/components/help/HelpCenter";
+import {auth} from "@/lib/auth"
+import SupportBanners from "@/app/components/help/SupportBanners";
+import ContactSection from "@/app/components/help/ContactSection";
 
-export default function Help() {
+
+export default async function Help() {
+    const session = await auth();
     return (
         <div className="mx-auto max-w-5xl space-y-6 px-4 pb-10">
             {/* Hero */}
@@ -25,6 +30,11 @@ export default function Help() {
                 <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-[#D946EF]/20 blur-3xl" />
             </section>
             <HelpCenter />
+            <SupportBanners/>
+            <ContactSection
+                defaultName={session?.user?.name ?? ""}
+                defaultEmail={session?.user?.email ?? ""}
+            />
         </div>
     );
 }
