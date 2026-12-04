@@ -25,7 +25,7 @@ const reasons = [
 export default function WhyChooseUs() {
     
     return (
-        <section className="bg-[#FDF9FF] ">
+        <section className="rounded-2xl bg-[#FDF9FF] p-5">
             <div className="">
                 <h2 className="font-bold text-2xl md:text-3xl tracking-wider"> Why Choose Us</h2>
                 <p className="font-semibold mt-2 text-[#6A1B82] text-sm ">Your Beauty , Our Priority</p>

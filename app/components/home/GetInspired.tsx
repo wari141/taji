@@ -37,7 +37,7 @@ export default function GetInspired({
     };
 
     return (
-        <section className="relative overflow-hidden bg-linear-to-r from-cream via-peach to-cream px-4 py-8 text-ink sm:px-6 md:px-12 md:py-10">
+        <section className="relative mx-4 overflow-hidden rounded-2xl bg-linear-to-r from-cream via-peach to-cream px-4 py-8 text-ink sm:mx-6 sm:px-6 md:mx-12 md:px-12 md:py-10">
             <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-20 left-1/3 h-56 w-56 rounded-full bg-gold/15 blur-3xl" />
 

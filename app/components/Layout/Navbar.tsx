@@ -36,13 +36,10 @@ const navLinks = [
     { name: "Booking History", href: "/bookingHistory", Icon: Clock3 },
 ];
 
-export default function Navbar({ user }: NavbarProps) {
+export default function Navbar({ user, unreadCount = 0 }: NavbarProps) {
     const [profileOpen, setProfileOpen] = useState(false);
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const pathname = usePathname();
-
-    // later: load the real count from the database
-    const unreadCount = 0;
 
     const initials =
         user?.name
@@ -99,14 +96,22 @@ export default function Navbar({ user }: NavbarProps) {
                         />
                     </div>
 
-                   <Link
-                       href="/notifications"
-                       aria-label={
-                           unreadCount > 0
-                           ? `Notifications for ${unreadCount} unread`
-                               :  "Notifications"
-                       }
-                       className="relative text-[#f5f7f5]"></Link>
+                                       <Link
+                        href="/notifications"
+                        aria-label={
+                            unreadCount > 0
+                                ? `Notifications for ${unreadCount} unread`
+                                : "Notifications"
+                        }
+                        className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-[#FDF9FF] transition hover:bg-white/10"
+                    >
+                        <Bell className="h-5 w-5" aria-hidden="true" />
+                        {unreadCount > 0 && (
+                            <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F2C66D] px-1 text-[10px] font-bold text-[#2B063F]">
+                                {unreadCount > 99 ? "99+" : unreadCount}
+                            </span>
+                        )}
+                    </Link>
 
                     <div className="relative">
                         <button
